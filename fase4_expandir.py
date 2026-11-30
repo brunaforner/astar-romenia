@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 
-# fase4_expandir.py — Fase 4: transformar a expansão em função e repetir à mão.
-# Rode com: python fase4_expandir.py
+# Nesta fase vou colocar a parte de criar vizinhos dentro de uma função.
+# Também vou guardar as cidades já visitadas para não ficar voltando nelas.
+# Para executar: python fase4_expandir.py
 
-# ----- PASSO 1: importar os dados -----
+# PASSO 1: trazer o mapa e a estimativa das cidades.
 
 from mapa import mapa_romenia, heuristica_bucareste
 
 
-# ----- PASSO 2: função que mostra a fronteira de forma resumida -----
+# PASSO 2: fazer uma função só para mostrar as opções da fronteira.
 
 def mostrar_fronteira(fronteira):
     """Imprime cada nó da fronteira como Cidade(f=...)."""
@@ -18,7 +19,7 @@ def mostrar_fronteira(fronteira):
     print(' fronteira:', ', '.join(partes))
 
 
-# ----- PASSO 3: função que expande um nó -----
+# PASSO 3: criar os vizinhos de uma cidade sem repetir as já exploradas.
 
 def expandir(no, explorados):
     """Devolve a lista de nós filhos, pulando cidades já exploradas."""
@@ -33,13 +34,15 @@ def expandir(no, explorados):
     return filhos
 
 
-# ----- PASSO 4: preparar a fronteira e o conjunto de explorados -----
+# PASSO 4: começar em Arad e deixar a lista de explorados vazia.
 
 inicio = 'Arad'
 fronteira = [(heuristica_bucareste[inicio], 0, inicio, [inicio])]
 explorados = set()
 
-# ----- PASSO 5: repetir três rodadas à mão (ainda sem while) -----
+# PASSO 5: repetir o processo três vezes para entender como a busca anda.
+# Ordeno pelo f, tiro o melhor, marco a cidade e coloco os vizinhos na lista.
+
 
 for rodada in [1, 2, 3]:
     fronteira.sort(key=lambda no: no[0])
