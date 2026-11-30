@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-# fase2_caminhos.py — Fase 2: funções, custo de um caminho e os valores g, h e f.
-# Rode com: python fase2_caminhos.py
+# Nesta fase eu vou calcular o custo de uma estrada e de um caminho inteiro.
+# Também vou ver como o A* usa os valores g, h e f.
+# Para executar: python fase2_caminhos.py
 
-# ----- PASSO 1: importar os dados -----
+# PASSO 1: usar os dados do mapa e das distâncias estimadas.
 
 from mapa import mapa_romenia, heuristica_bucareste
 
-# ----- PASSO 2: função que devolve o custo de UMA estrada -----
+# PASSO 2: esta função procura a estrada entre duas cidades.
 
 def custo_da_estrada(origem, destino):
     """Devolve os km da estrada origem -> destino, ou None se ela não existe."""
@@ -15,7 +16,7 @@ def custo_da_estrada(origem, destino):
             return custo
     return None
 
-# ----- PASSO 3: função que soma o custo de um caminho inteiro -----
+# PASSO 3: somar as distâncias de todas as estradas de um caminho.
 
 def custo_do_caminho(caminho):
     """Recebe uma lista de cidades e devolve a soma das estradas, em km."""
@@ -24,7 +25,7 @@ def custo_do_caminho(caminho):
         total = total + custo_da_estrada(caminho[i], caminho[i + 1])
     return total
 
-# ----- PASSO 4: testar as funções -----
+# PASSO 4: conferir o resultado usando duas rotas diferentes.
 
 print('Arad -> Sibiu custa', custo_da_estrada('Arad', 'Sibiu'), 'km')
 print('Arad -> Bucharest custa', custo_da_estrada('Arad', 'Bucharest'),
@@ -38,7 +39,8 @@ print(' custo =', custo_do_caminho(por_fagaras), 'km')
 print('Caminho por Pitesti:', ' -> '.join(por_pitesti))
 print(' custo =', custo_do_caminho(por_pitesti), 'km')
 
-# ----- PASSO 5: g(n), h(n) e f(n) ao longo de um caminho -----
+# PASSO 5: separar as três contas que o A* usa para decidir.
+# g é quanto já andei, h é quanto falta mais ou menos e f é a soma dos dois.
 
 def mostrar_g_h_f(caminho):
     """Para cada cidade do caminho imprime g (já andado), h (falta) e f = g + h."""
