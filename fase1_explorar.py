@@ -1,24 +1,26 @@
 # -*- coding: utf-8 -*-
-# fase1_explorar.py — Fase 1: navegar nos dados, sem nenhuma busca ainda.
-# Rode com: python fase1_explorar.py
+# Nesta fase eu vou conhecer os dados do mapa, sem procurar um caminho ainda.
+# Para testar no terminal: python fase1_explorar.py
 
-# ----- PASSO 1: trazer os dados do arquivo mapa.py -----
+# PASSO 1: pegar os dois dicionários que foram criados no mapa.py
 
 from mapa import mapa_romenia, heuristica_bucareste
 
-# ----- PASSO 2: quantas cidades existem? -----
+
+# PASSO 2: contar as cidades e ver se todas têm um valor de distância estimado.
 
 print('Quantidade de cidades no mapa:', len(mapa_romenia))
 print('Quantidade de valores de h(n):', len(heuristica_bucareste))
 
-# ----- PASSO 3: olhar o valor guardado em uma chave -----
+# PASSO 3: olhar as estradas ligadas a Arad e conferir que elas ficam em uma lista.
 
 vizinhos_arad = mapa_romenia['Arad']
 print()
 print('Vizinhos de Arad:', vizinhos_arad)
 print('Tipo do valor:', type(vizinhos_arad))
 
-# ----- PASSO 4: pegar uma tupla e as partes dela -----
+# PASSO 4: pegar só a primeira estrada da lista de Arad.
+# A posição 0 é o nome da cidade vizinha e a posição 1 é o valor em km.
 
 primeira = vizinhos_arad[0]
 print()
@@ -27,14 +29,17 @@ print(' posição [0] -> cidade vizinha:', primeira[0])
 print(' posição [1] -> custo em km :', primeira[1])
 
 
-# ----- PASSO 5: percorrer a lista com for e desempacotar -----
+# PASSO 5: usar for para mostrar cada saída possível de Arad.
+# A cada volta, o Python separa o nome do vizinho e a distância da estrada.
+
 print()
 print('Estradas que saem de Arad:')
 for vizinho, custo in mapa_romenia['Arad']:
     print(' Arad ->', vizinho, '=', custo, 'km')
 
 
-# ----- PASSO 6: percorrer o mapa inteiro -----
+# PASSO 6: passar por todas as cidades para contar quantas estradas cada uma tem.
+
 print()
 print('Número de estradas de cada cidade:')
 for cidade in mapa_romenia:
@@ -42,7 +47,9 @@ for cidade in mapa_romenia:
     print(f' {cidade:<15} {quantidade} estrada(s)')
 
 
-# ----- PASSO 7: consultar a heurística -----
+# PASSO 7: mostrar a estimativa para Bucareste.
+# Aqui comparo o custo real da estrada com a distância estimada que falta.
+
 print()
 print('h(Arad) =', heuristica_bucareste['Arad'], 'km em linha reta até Bucareste')
 print('Para cada vizinho de Arad: custo da estrada e h(vizinho)')
